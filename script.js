@@ -5,21 +5,15 @@
     window.addEventListener('DOMContentLoaded', function () {
         var burger = document.getElementById('burger');
         var nav = document.getElementById('nav');
-        var links = document.querySelectorAll('.nav a[href^="#"]');
         var dropdownLinks = document.querySelectorAll('.nav__item--dropdown > .nav__link');
-        var track = document.querySelector('.slider__track');
-        var slides = document.querySelectorAll('.slide');
-        var prevBtn = document.getElementById('prev');
-        var nextBtn = document.getElementById('next');
-        var counter = document.getElementById('counter');
-        var current = 0;
+        var navLinks = document.querySelectorAll('.nav a[href^="#"]');
         var faqButtons = document.querySelectorAll('.faq__q');
         var form = document.getElementById('contactForm');
         var submitBtn = document.getElementById('submitBtn');
         var status = document.getElementById('formStatus');
         var i;
 
-        /* 1. Мобильное меню (CSS-transition) */
+        /* 1. Мобильное меню */
         if (burger && nav) {
             burger.addEventListener('click', function () {
                 var isOpen = nav.classList.toggle('is-open');
@@ -38,9 +32,9 @@
             });
         }
 
-        /* Закрытие меню при клике по якорю */
-        for (i = 0; i < links.length; i += 1) {
-            links[i].addEventListener('click', function () {
+        /* Закрытие меню по клику на ссылку */
+        for (i = 0; i < navLinks.length; i += 1) {
+            navLinks[i].addEventListener('click', function () {
                 if (window.matchMedia('(max-width: 1199px)').matches && nav && burger) {
                     nav.classList.remove('is-open');
                     burger.classList.remove('is-active');
@@ -49,39 +43,14 @@
             });
         }
 
-        /* 2. Слайдер отзывов */
-        function goTo(index) {
-            var nextIndex = index;
-            if (nextIndex < 0) {
-                nextIndex = slides.length - 1;
-            }
-            if (nextIndex >= slides.length) {
-                nextIndex = 0;
-            }
-            current = nextIndex;
-            track.style.transform = 'translateX(-' + (current * 100) + '%)';
-            counter.textContent = ('0' + (current + 1)).slice(-2) + ' / ' +
-                ('0' + slides.length).slice(-2);
-        }
-
-        if (prevBtn && nextBtn && track && counter && slides.length > 0) {
-            prevBtn.addEventListener('click', function () {
-                goTo(current - 1);
-            });
-            nextBtn.addEventListener('click', function () {
-                goTo(current + 1);
-            });
-            goTo(0);
-        }
-
-        /* 3. FAQ-аккордеон */
+        /* 2. FAQ */
         for (i = 0; i < faqButtons.length; i += 1) {
             faqButtons[i].addEventListener('click', function () {
                 this.parentElement.classList.toggle('is-open');
             });
         }
 
-        /* 4. Отправка формы без перезагрузки */
+        /* 3. Валидация и отправка формы */
         function setError(fieldName, message) {
             var el = document.querySelector('.form__error[data-for="' + fieldName + '"]');
             if (el) {
@@ -140,17 +109,17 @@
                 })
                     .then(function (response) {
                         if (!response.ok) {
-                            throw new Error('Ошибка отправки');
+                            throw new Error('Ошибка');
                         }
                         return response.json();
                     })
                     .then(function () {
-                        status.textContent = 'Спасибо! Заявка успешно отправлена.';
+                        status.textContent = 'Заявка отправлена!';
                         status.classList.add('form__status--ok');
                         form.reset();
                     })
                     .catch(function () {
-                        status.textContent = 'Не удалось отправить форму. Попробуйте ещё раз.';
+                        status.textContent = 'Ошибка отправки. Попробуйте ещё раз.';
                         status.classList.add('form__status--err');
                     })
                     .then(function () {
