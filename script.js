@@ -81,7 +81,7 @@
             });
         }
 
-        /* 4. Отправка формы без перезагрузки */
+        /* 4. Отправка формы без перезагрузки на Formcarry */
         function setError(fieldName, message) {
             var el = document.querySelector('.form__error[data-for="' + fieldName + '"]');
             if (el) {
@@ -133,7 +133,7 @@
 
                 data = new window.FormData(form);
 
-                window.fetch('https://formspree.io/f/YOUR_FORM_ID', {
+                window.fetch('https://formcarry.com/s/-IOJVwRsXwS', {
                     method: 'POST',
                     body: data,
                     headers: { 'Accept': 'application/json' }
@@ -144,10 +144,14 @@
                         }
                         return response.json();
                     })
-                    .then(function () {
-                        status.textContent = 'Спасибо! Заявка успешно отправлена.';
-                        status.classList.add('form__status--ok');
-                        form.reset();
+                    .then(function (result) {
+                        if (result && result.status === 'success') {
+                            status.textContent = 'Спасибо! Заявка успешно отправлена.';
+                            status.classList.add('form__status--ok');
+                            form.reset();
+                        } else {
+                            throw new Error('Ошибка валидации Formcarry');
+                        }
                     })
                     .catch(function () {
                         status.textContent = 'Не удалось отправить форму. Попробуйте ещё раз.';
