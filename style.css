@@ -253,6 +253,10 @@ button { font-family: inherit; cursor: pointer; }
 .case p { font-size: 12px; color: #666; margin: 6px 16px 16px; }
 .case__link { display: block; font-size: 12px; color: #f04e23; margin: 0 16px 16px; text-decoration: underline; }
 
+/* Кейс без картинки */
+.case--text { padding: 20px 0 8px; }
+.case--text h3 { margin-top: 0; }
+
 /* ====== СЛАЙДЕР ====== */
 .slider { margin-top: 32px; }
 .slider__track { display: flex; transition: transform .5s ease; }
