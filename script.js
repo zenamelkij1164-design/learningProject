@@ -13,7 +13,6 @@
         var status = document.getElementById('formStatus');
         var i;
 
-        /* 1. Мобильное меню */
         if (burger && nav) {
             burger.addEventListener('click', function () {
                 var isOpen = nav.classList.toggle('is-open');
@@ -22,7 +21,6 @@
             });
         }
 
-        /* Подменю на мобильном */
         for (i = 0; i < dropdownLinks.length; i += 1) {
             dropdownLinks[i].addEventListener('click', function (e) {
                 if (window.matchMedia('(max-width: 1199px)').matches) {
@@ -32,7 +30,6 @@
             });
         }
 
-        /* Закрытие меню по клику на ссылку */
         for (i = 0; i < navLinks.length; i += 1) {
             navLinks[i].addEventListener('click', function () {
                 if (window.matchMedia('(max-width: 1199px)').matches && nav && burger) {
@@ -43,14 +40,12 @@
             });
         }
 
-        /* 2. FAQ */
         for (i = 0; i < faqButtons.length; i += 1) {
             faqButtons[i].addEventListener('click', function () {
                 this.parentElement.classList.toggle('is-open');
             });
         }
 
-        /* 3. Валидация и отправка формы */
         function setError(fieldName, message) {
             var el = document.querySelector('.form__error[data-for="' + fieldName + '"]');
             if (el) {
