@@ -39,7 +39,6 @@ button {
     padding: 0 15px;
 }
 
-/* Секции */
 .section {
     padding: 40px 0;
 }
@@ -64,7 +63,6 @@ button {
     color: #ccc;
 }
 
-/* Кнопки */
 .btn {
     display: inline-block;
     padding: 10px 20px;
@@ -91,7 +89,6 @@ button {
     background: #c43e1c;
 }
 
-/* Шапка */
 .header {
     position: relative;
     min-height: 90vh;
@@ -131,7 +128,6 @@ button {
     width: auto;
 }
 
-/* Бургер */
 .burger {
     display: flex;
     flex-direction: column;
@@ -156,7 +152,6 @@ button {
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Мобильное меню */
 .nav {
     position: fixed;
     top: 0;
@@ -191,7 +186,6 @@ button {
     color: #f04e23;
 }
 
-/* Подменю мобильное */
 .dropdown {
     max-height: 0;
     overflow: hidden;
@@ -219,7 +213,6 @@ button {
     height: 26px;
 }
 
-/* Герой */
 .hero {
     position: relative;
     z-index: 5;
@@ -242,7 +235,6 @@ button {
     margin: 0 0 22px;
 }
 
-/* Статистика */
 .stats {
     position: relative;
     z-index: 5;
@@ -270,7 +262,6 @@ button {
     height: 32px;
 }
 
-/* 13 лет */
 .features {
     display: grid;
     grid-template-columns: 1fr;
@@ -286,7 +277,6 @@ button {
     font-size: 13px;
 }
 
-/* Поддержка */
 .support-list {
     display: grid;
     grid-template-columns: 1fr;
@@ -324,7 +314,6 @@ button {
     pointer-events: none;
 }
 
-/* Экспертиза */
 .expertise {
     display: flex;
     flex-direction: column;
@@ -346,7 +335,6 @@ button {
     color: #f04e23;
 }
 
-/* Тарифы */
 .tariffs {
     display: grid;
     gap: 18px;
@@ -388,7 +376,6 @@ button {
     text-align: center;
 }
 
-/* Задачи */
 .tasks {
     display: grid;
     gap: 20px;
@@ -412,7 +399,6 @@ button {
     margin: 4px 0 0;
 }
 
-/* Команда */
 .team {
     display: grid;
     gap: 20px;
@@ -438,7 +424,6 @@ button {
     margin: 0;
 }
 
-/* Кейсы */
 .cases {
     display: grid;
     gap: 18px;
@@ -470,7 +455,6 @@ button {
     margin: 6px 14px 14px;
 }
 
-/* Отзыв */
 .review {
     border: 1px solid #eee;
     border-radius: 4px;
@@ -490,7 +474,6 @@ button {
     color: #666;
 }
 
-/* Клиенты */
 .clients {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -515,7 +498,6 @@ button {
     opacity: 1;
 }
 
-/* FAQ */
 .faq {
     margin-top: 20px;
     border-top: 1px solid #eee;
@@ -560,7 +542,6 @@ button {
     color: #555;
 }
 
-/* Контакты и форма */
 .contacts {
     display: flex;
     flex-direction: column;
@@ -616,7 +597,6 @@ button {
     color: #ff6b6b;
 }
 
-/* Подвал */
 .footer {
     background: #0a0a0a;
     color: #888;
@@ -628,7 +608,6 @@ button {
     margin: 0;
 }
 
-/* Планшет >= 768px */
 @media (min-width: 768px) {
     .section {
         padding: 56px 0;
@@ -663,7 +642,7 @@ button {
         grid-template-columns: repeat(3, 1fr);
     }
     .clients {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
     .contacts {
         flex-direction: row;
@@ -674,7 +653,6 @@ button {
     }
 }
 
-/* Десктоп >= 1200px */
 @media (min-width: 1200px) {
     .burger {
         display: none;
@@ -745,6 +723,6 @@ button {
         grid-template-columns: repeat(4, 1fr);
     }
     .clients {
-        grid-template-columns: repeat(6, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
